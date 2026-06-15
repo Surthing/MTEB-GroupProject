@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const jetbrainsMono = JetBrains_Mono({subsets:['latin'],variable:'--font-mono'});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +28,21 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="de"
+      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-mono", jetbrainsMono.variable)}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <nav className="bg-gray-800 text-white p-4 text-center">
+           <div className="max-w-4xl mx-auto flex gap-6 justify-center">
+            <Link href="/" className="hover:text-blue-300">Start</Link>
+            <Link href="/items" className="hover:text-blue-300">Einträge</Link>
+            <Link href="/about" className="hover:text-blue-300">Über uns</Link>
+          </div>
+        </nav>
+        <div className="max-w-4xl mx-auto p-6">
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
