@@ -1,6 +1,7 @@
 // app/items/page.tsx — Server Component (Standard!)
 import SearchBar from "@/app/components/SearchBar";
 import ItemList from "@/app/components/ItemList";
+import NewItemModal from "@/app/components/NewItemModal";
 import { prisma } from "@/lib/prisma";
 
 export type Item = {
@@ -22,6 +23,7 @@ export default async function ItemsPage() {
   return (
     <>
       <h1 className="text-3xl font-bold mb-6">Alle Einträge</h1>
+      <NewItemModal />
       <SearchBar />
       <ItemList items={allItems} />
     </>
