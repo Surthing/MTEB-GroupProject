@@ -36,6 +36,7 @@ export default function RootLayout({
            <div className="max-w-4xl mx-auto flex gap-6 justify-center">
             <Link href="/" className="hover:text-blue-300">Start</Link>
             <Link href="/items" className="hover:text-blue-300">Einträge</Link>
+            <Link href="/rezension" className="hover:text-blue-300">Rezension</Link>
             <Link href="/about" className="hover:text-blue-300">Über uns</Link>
           </div>
         </nav>

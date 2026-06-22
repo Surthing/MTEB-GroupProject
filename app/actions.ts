@@ -42,3 +42,38 @@ export async function deleteItem(id: number) {
   });
   revalidatePath("/items");
 }
+
+// READ: Alle Rezensionen laden
+export async function getReviews() {
+  return prisma.review.findMany({
+    select: {
+      id: true,
+      text: true,
+      name: true,
+    },
+    orderBy: { id: "desc" },
+  });
+}
+
+// CREATE: Neue Rezension erstellen
+export async function createReview(text: string, name: string) {
+  const trimmedText = text.trim();
+  const trimmedName = name.trim() || "anonym";
+
+  if (!trimmedText) {
+    return {
+      success: false as const,
+      message: "Bitte gib einen Kommentar ein.",
+    };
+  }
+
+  await prisma.review.create({
+    data: {
+      text: trimmedText,
+      name: trimmedName,
+    },
+  });
+
+  revalidatePath("/rezension");
+  return { success: true as const };
+}

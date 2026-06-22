@@ -18,3 +18,10 @@ model Item {
   cuisine  String
   prepTime Int
 }
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  text      String
+  name      String   @default("anonym")
+  createdAt DateTime @default(now())
+}
